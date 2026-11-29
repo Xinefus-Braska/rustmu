@@ -6,7 +6,7 @@
 
 RustMU* is a Rust-native MU* framework for building persistent, customizable multiplayer worlds. It provides a stable game-facing SDK, a modular server core, and a client portal, so creators can define their own worlds, characters, commands, systems, and rules without rebuilding the underlying engine.
 
-It is inspired by [Evennia](https://www.evennia.com/), particularly its separation of reusable engine infrastructure from game-specific code. RustMU* is an independent project with its own architecture, goals, and implementation.
+It is inspired by [Evennia](https://www.evennia.com/) and by the LPMud driver and mudlib model carried on by [FluffOS](https://www.fluffos.info/), particularly their separation of reusable engine infrastructure from game-specific code. RustMU* is an independent project with its own architecture, goals, and implementation.
 
 ## Positioning
 
@@ -21,6 +21,10 @@ The framework separates reusable engine infrastructure from game-specific design
 - Game-specific code defines the world’s rules, content, systems, and experience.
 
 The SDK describes what game code may do; the server decides how the engine does it.
+
+### Lineage
+
+The engine/game split follows the LPMud tradition, where a driver provides networking and execution and a mudlib is the game. RustMU* keeps that idea but writes game code as compiled Rust against a small, versioned SDK instead of an interpreted game language, and it separates networking into a Portal as Evennia does. See [Positioning](docs/POSITIONING.md) and [Credits](CREDITS.md).
 
 ## Goals
 
@@ -46,6 +50,8 @@ Client -> Portal -> SDK messages -> Server -> SDK messages -> Portal -> Client
 | `rustmu-sdk` | Protocol-neutral session, command, world, and message contracts shared by Portal and Server |
 | `rustmu-cli` | Configuration, logging, migrations, process lifecycle, and wiring components together |
 | Game crate | Game rules, commands, content, combat, and custom behavior |
+
+In LPMud terms, the Portal and Server together play the role of the driver, the SDK plays the role of the driver’s built-in functions exposed to game code, and the game crate plays the role of the mudlib.
 
 The Portal and Server do not depend directly on one another. They communicate through protocol-neutral messages defined by the SDK, allowing future transports without changing game code.
 

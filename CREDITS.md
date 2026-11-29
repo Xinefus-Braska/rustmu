@@ -12,6 +12,16 @@ RustMU* draws conceptual inspiration from Evennia’s separation of reusable eng
 
 RustMU* is not a port, fork, or implementation of Evennia. It is an independent Rust-native framework with its own SDK-first architecture, crate boundaries, persistence model, development roadmap, and product positioning.
 
+## Major inspiration: LPMud and FluffOS
+
+The LPMud driver and mudlib model is a major conceptual influence on RustMU*.
+
+LPMud, first developed in 1989 by Lars Pensjö, separated MUD infrastructure into a driver, which handles low-level concerns such as networking and execution, and a mudlib, which is the game itself, written in the LPC language. [FluffOS](https://www.fluffos.info/) is the actively maintained descendant of the MudOS driver and continues that model today.
+
+RustMU* follows the same underlying principle: a reusable engine hosts a swappable game. It differs in how that boundary is expressed. Game code is compiled, type-checked Rust written against a small, versioned SDK, rather than LPC executed by a driver’s virtual machine. Networking also lives in a separate Portal rather than inside the engine core.
+
+RustMU* is not a port, fork, or reimplementation of LPMud, MudOS, or FluffOS, and it uses no FluffOS code or documentation text.
+
 ## Researched projects
 
 | Project | Author / Organization | Repository | Relevance to RustMU* |
@@ -42,6 +52,8 @@ The research reinforced several planning principles for RustMU*:
 ## Thanks
 
 Thank you to the Evennia project and community for demonstrating the value of separating a reusable game engine from game-specific code.
+
+Thank you to the LPMud, MudOS, and FluffOS authors and communities for establishing the driver and mudlib model that this project builds on conceptually.
 
 Thank you to every author and contributor whose public work made this research possible. Open-source projects are valuable not only as code to reuse, but as records of design decisions, trade-offs, successes, and limitations.
 

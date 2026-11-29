@@ -6,6 +6,12 @@ This plan defines the first `rustmu-server` implementation slice: a command disp
 
 The SDK remains the contract boundary. The server orchestrates sessions, dispatch, and world access. The world owns the game rules and state.
 
+## Design lineage
+
+`rustmu-server` is the closest counterpart to the driver in the LPMud driver and mudlib model, as carried on by [FluffOS](https://www.fluffos.info/), and to the Server half of [Evennia](https://www.evennia.com/)’s Portal/Server split. Like a driver, it provides reusable machinery and owns no game-specific rules. The SDK plays the role of the driver’s built-in functions exposed to game code, and the game crate plays the role of the mudlib.
+
+This lineage explains two choices in this plan: the dispatcher routes commands without containing game rules, and the world sits behind a facade so that rules can change without touching dispatch. See [`POSITIONING.md`](POSITIONING.md) for the full comparison and [`CREDITS.md`](../CREDITS.md) for acknowledgements.
+
 ## Architectural boundary
 
 ```text

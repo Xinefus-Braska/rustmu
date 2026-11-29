@@ -63,6 +63,29 @@ RustMU* deliberately avoids the following assumptions:
 - It is **not a graphical game engine**; the first experience is text-first, with graphical clients as a possible later extension.
 - It is **not a monolith**; engine infrastructure, protocol handling, game rules, and world content remain separable.
 
+## Lineage: Evennia and the LPMud driver model
+
+RustMU* draws on two established traditions, both credited in [`CREDITS.md`](../CREDITS.md).
+
+The LPMud tradition, carried on today by [FluffOS](https://www.fluffos.info/), splits a MUD into a driver and a mudlib. The driver handles low-level concerns such as networking and execution. The mudlib is the game itself, written in the LPC language. Swapping the mudlib while keeping the driver yields a different game on the same engine.
+
+[Evennia](https://www.evennia.com/) applies a similar separation with a Portal that owns connections and a Server that owns game state, with the game kept in its own directory.
+
+RustMU* maps onto these ideas as follows:
+
+| LPMud / FluffOS | Evennia | RustMU* |
+|---|---|---|
+| Driver: networking, execution, timers | Portal and Server | `rustmu-portal` and `rustmu-server` |
+| Driver built-in functions (efuns) exposed to LPC | Evennia library API | `rustmu-sdk` |
+| Mudlib written in LPC | Game directory | The game crate |
+
+RustMU* differs in deliberate ways:
+
+- **Compiled, type-checked game code:** Game code is Rust compiled against the SDK, not LPC run by a driver’s virtual machine. Mistakes surface at build time.
+- **A small, versioned contract:** The SDK is a narrow public API with explicit compatibility planning, and it must not expose engine internals.
+- **A separate Portal:** Protocol handling is isolated from the game core, so new transports do not affect game code.
+- **No runtime-loaded game code by default:** Scripting through Rhai, Lua, or WASM is optional and deferred until the core is stable.
+
 ## Relationship to prior art
 
 RustMU* is informed by research into existing Rust MU* and multiplayer projects, but it is an original framework with its own architecture and product direction.
